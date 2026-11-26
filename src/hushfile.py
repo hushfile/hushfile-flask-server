@@ -185,5 +185,9 @@ app.add_url_rule(
 )
 app.add_url_rule("/api/ip", view_func=FileView.as_view("api_ip", apicall="ip"))
 
-if __name__ == "__main__":
+def main() -> None:
+    """Run the server."""
     app.run(host="0.0.0.0", port=8080, debug=True)
+
+if __name__ == "__main__":
+    main()

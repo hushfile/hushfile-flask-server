@@ -1,0 +1,110 @@
+########### BASIC METADATA ###############
+[project]
+authors = [
+  {email = "thomas@gibfest.dk"},
+  {name = "Thomas Steen Rasmussen"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+description = "Server for hushfile based on Flask"
+dynamic = ["version"]
+license = "BSD-3-Clause"
+name = "hushfile-flask-server"
+readme = "README.md"
+requires-python = ">=3.14"
+
+
+########### DEPENDENCIES ###############
+dependencies = [
+    "Flask==3.1.3",
+    "Flask-Mail==0.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build==1.6.0",
+    "prek==0.5.12",
+    "setuptools-scm==10.3.4",
+]
+
+
+########## SCRIPTS ####################
+[project.scripts]
+hushfile = "hushfile:main"
+
+
+########## URLS #######################
+[project.urls]
+homepage = "https://github.com/hushfile/hushfile-flask-server"
+
+
+########### SETUPTOOLS ################
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+write_to = "_version.py"
+
+[tool.setuptools]
+py-modules = ["hushfile"]
+package-dir = {"" = "src"}
+
+########### RUFF ######################
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "G004", # Logging statement uses f-string
+    "EM101", # Exception must not use a string literal, assign to variable first
+    "COM812", # missing-trailing-comma (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
+    "ISC001", # single-line-implicit-string-concatenation (https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
+    "D203", # incorrect-blank-line-before-class (conflict with D211)
+    "D213", # multi-line-summary-second-line (conflict with D212)
+]
+
+
+############ MYPY #####################
+[tool.mypy]
+python_version = "3.14"
+exclude = [
+    "build/",
+    "venv/",
+]
+
+
+
+########### COVERAGE.PY ###############
+[tool.coverage.run]
+omit = ["_version.py"]
+
+
+########### PYTEST ####################
+[tool.pytest.ini_options]
+log_format = "%(asctime)s pytest %(levelname)s %(name)s.%(funcName)s():%(lineno)i:  %(message)s"
+log_date_format = "%Y-%m-%d %H:%M:%S"
+# consider warnings errors
+filterwarnings = [
+    "error",
+]
+addopts = "--cov=. --cov-report=xml --cov-report=html --cov-config=./pyproject.toml"
+
+
+########### TOX #######################
+[tool.tox]
+envlist = ["py314"]
+skipsdist = true
+
+[tool.tox.env_run_base]
+description = "Run test under {base_python}"
+deps = [
+    ".[test]",
+]
+commands = [
+    ["pytest"]
+]
